@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games of Reality — The Curriculum | Mike Polonyi</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg-soft: #12121a;
+    --bg-card: #16161f;
+    --bg-hover: #1c1c28;
+    --border: #232330;
+    --border-soft: #1a1a24;
+    --text: #e8e8ee;
+    --text-soft: #9a9aa8;
+    --text-muted: #5a5a68;
+    --gold: #d4a655;
+    --gold-soft: #8a6d3a;
+    --lt: #4ea674;
+    --jv: #d4a655;
+    --milestone: #6b8ec4;
+    --faith: #b388d8;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 70px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+  .hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    line-height: 1.05;
+  }
+  .hero h1 .accent {
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero .sub {
+    font-size: 17px;
+    color: var(--text-soft);
+    max-width: 580px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+  .hero .author {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* FAITH BAR */
+  .faith-bar {
+    background: linear-gradient(90deg, transparent, rgba(179, 136, 216, 0.08), transparent);
+    border: 1px solid rgba(179, 136, 216, 0.2);
+    border-radius: 4px;
+    padding: 18px 24px;
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 14px;
+    color: var(--faith);
+    letter-spacing: 0.05em;
+  }
+  .faith-bar .star { color: var(--gold); margin: 0 12px; }
+
+  /* PROGRAM CARD */
+  .program-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+  .program-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--lt), transparent);
+  }
+  .program-card h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .program-card .price {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .program-card p {
+    font-size: 14px;
+    color: var(--text-soft);
+    max-width: 520px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header .label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-header h3 {
+    font-size: 30px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+  .section-header .tagline {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* MODULE */
+  .module {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--lt);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .module:hover {
+    background: var(--bg-hover);
+    transform: translateX(2px);
+  }
+  .module .num {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    min-width: 22px;
+    padding-top: 1px;
+  }
+  .module .body {
+    flex: 1;
+  }
+  .module .title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .module .source {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* MILESTONE */
+  .milestone {
+    background: rgba(107, 142, 196, 0.06);
+    border: 1px solid rgba(107, 142, 196, 0.2);
+    border-radius: 4px;
+    padding: 24px;
+    margin: 18px 0;
+    text-align: center;
+  }
+  .milestone .label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--milestone);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .milestone .quote {
+    font-size: 18px;
+    color: var(--text);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  .milestone .action {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* JV ADD-ON BANNER */
+  .addon-banner {
+    text-align: center;
+    margin: 80px 0 30px;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .addon-banner::before, .addon-banner::after {
+    content: "—";
+    margin: 0 16px;
+    color: var(--gold-soft);
+  }
+
+  .addon-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .addon-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--jv), transparent);
+  }
+  .addon-card h4 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .addon-card .sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .addon-card .module {
+    border-left-color: var(--jv);
+    background: var(--bg-card);
+  }
+
+  /* ONGOING TOOLS */
+  .ongoing {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    margin-bottom: 50px;
+  }
+  .ongoing h4 {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .ongoing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .ongoing-item {
+    font-size: 13px;
+    color: var(--text-soft);
+    padding: 12px 14px;
+    background: var(--bg-card);
+    border-radius: 3px;
+    border-left: 2px solid var(--gold-soft);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 0 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  footer .stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  footer .stat {
+    text-align: center;
+  }
+  footer .stat .num {
+    font-size: 32px;
+    color: var(--gold);
+    font-weight: 300;
+    display: block;
+    margin-bottom: 4px;
+  }
+  footer .stat .label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  footer .signature {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 768px) {
+    .wrap { padding: 30px 20px 50px; }
+    .hero { padding: 30px 0 40px; }
+    .module { padding: 16px 18px; }
+    footer .stats { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">The Curriculum</div>
+    <h1>Games of <span class="accent">Reality</span></h1>
+    <p class="sub">A complete inner work curriculum. Shadow work, identity transformation, and the law of assumption — built for people ready to go for what they truly want.</p>
+    <div class="author">Mike Polonyi</div>
+  </header>
+
+  <!-- FAITH BAR -->
+  <div class="faith-bar">
+    <span class="star">✦</span> Faith — the thread running through everything. Not a phase. Always present. <span class="star">✦</span>
+  </div>
+
+  <!-- PROGRAM CARD -->
+  <div class="program-card">
+    <h2>Games of Reality</h2>
+    <div class="price">$97 / month · LT Community</div>
+    <p>For closers, traders, entrepreneurs, e-com owners. One weekly group call. Self-paced phases. Full community access.</p>
+  </div>
+
+  <!-- START HERE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Step Zero</div>
+      <h3>Start Here</h3>
+      <div class="tagline">The first three things you do.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Welcome Video</div><div class="source">Loom intro. Set the tone.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Entry Diagnostic</div><div class="source">Mandatory. Where you are. What's blocking you. What you truly want.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">How This Program Works</div><div class="source">The map and the rhythm.</div></div></div>
+  </div>
+
+  <!-- ORIENTATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Orientation</div>
+      <h3>Why This Works</h3>
+      <div class="tagline">The lens before the work.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Why This Works</div><div class="source">My story. Jobs and Einstein. The faith behind every leap.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Identity as Thermostat</div><div class="source">Why your results keep settling at the same point.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Feedback Loop</div><div class="source">Thoughts to choices to actions to emotions.</div></div></div>
+    <div class="module"><span class="num">04</span><div class="body"><div class="title">Paradigms of Reality</div><div class="source">Double slit. The science behind why this is real.</div></div></div>
+    <div class="module"><span class="num">05</span><div class="body"><div class="title">Being vs Becoming</div><div class="source">Stop chasing. Start being.</div></div></div>
+  </div>
+
+  <!-- FOUNDATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Foundation</div>
+      <h3>Get Present and Grounded</h3>
+      <div class="tagline">Before you can change your life, learn to feel it.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Walks Alone</div><div class="source">No phone. No headphones. Learn to hear yourself again.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Dopamine Detox</div><div class="source">Reset the reward system.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Meditation</div><div class="source">Breath anchor method. Plus guided audio.</div></div></div>
+    <div class="module"><span class="num">04</span><div class="body"><div class="title">Sleep, Nutrition, Movement</div><div class="source">The non-negotiable physical foundation.</div></div></div>
+    <div class="module"><span class="num">05</span><div class="body"><div class="title">Journaling</div><div class="source">The daily practice.</div></div></div>
+    <div class="milestone">
+      <div class="label">Foundation Milestone</div>
+      <div class="quote">"I am present. I am ready."</div>
+      <div class="action">Community post + journal reflection.</div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Phase 1</div>
+      <h3>Shadow Work</h3>
+      <div class="tagline">Meet the part of you that runs the show.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">What Is the Shadow</div><div class="source">Jung. The puppet master. Why this changes everything.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">The Shadow Work Session — Mike's Method</div><div class="source">Body first. Bedrock belief. Meet the part. Embrace. Commit.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Emotions as a Guiding Compass</div><div class="source">What your emotions are actually saying.</div></div></div>
+    <div class="module"><span class="num">04</span><div class="body"><div class="title">Letting Go — Acceptance and Integration</div><div class="source">Old emotions that never got processed.</div></div></div>
+    <div class="module"><span class="num">05</span><div class="body"><div class="title">ERT and Letting Go</div><div class="source">When to use what. How they work together.</div></div></div>
+    <div class="module"><span class="num">06</span><div class="body"><div class="title">Duality and the Power of Meaning</div><div class="source">Rewriting the story underneath the story.</div></div></div>
+    <div class="milestone">
+      <div class="label">Phase 1 Milestone</div>
+      <div class="quote">"I met my shadow and it no longer runs me."</div>
+      <div class="action">Community post.</div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Phase 2</div>
+      <h3>Identity and Authentic Desire</h3>
+      <div class="tagline">Decide who you are becoming.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Truly Want vs Think You Should Want</div><div class="source">The lens for everything that follows.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Dream Definition — Games of Reality</div><div class="source">Clarity. Belief. Expectancy.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Core Emotional Driver</div><div class="source">The seven levels of why. The real reason underneath the goal.</div></div></div>
+    <div class="module"><span class="num">04</span><div class="body"><div class="title">Character Definition</div><div class="source">Who you are being matters more than what you do.</div></div></div>
+    <div class="module"><span class="num">05</span><div class="body"><div class="title">Power of Beliefs</div><div class="source">Why your beliefs are your ceiling.</div></div></div>
+    <div class="module"><span class="num">06</span><div class="body"><div class="title">Power of Beliefs Pt. 2</div><div class="source">Duality. Meaning. The mechanics of changing them.</div></div></div>
+    <div class="module"><span class="num">07</span><div class="body"><div class="title">The Wake Up Call</div><div class="source">Reality audit. Body. Mind. Calendar. Bank.</div></div></div>
+    <div class="module"><span class="num">08</span><div class="body"><div class="title">The Self-Mastery Guide</div><div class="source">The daily structure of becoming.</div></div></div>
+    <div class="milestone">
+      <div class="label">Phase 2 Milestone</div>
+      <div class="quote">"I know who I am becoming."</div>
+      <div class="action">Share identity statement in community.</div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Phase 3</div>
+      <h3>Assumption</h3>
+      <div class="tagline">Live as the person you have become.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Mirror of Reality</div><div class="source">Your outer life reflects your inner state.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Law of Assumption</div><div class="source">SATS. Night visualisation. The mechanism of the new identity.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Confirmation and Becoming</div><div class="source">The self-programming cycle.</div></div></div>
+    <div class="milestone">
+      <div class="label">Phase 3 Milestone</div>
+      <div class="quote">"I am already the person I want to be."</div>
+      <div class="action">Share one proof in community.</div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="label">Phase 4</div>
+      <h3>Integration</h3>
+      <div class="tagline">Hold the new self under pressure.</div>
+    </div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">The Eternal Dance — Games of Reality</div><div class="source">Old self vs new self. The pull back is part of the process.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Letting Go of Importance and Attachment</div><div class="source">The grip that blocks the result.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Consciousness and Ego</div><div class="source">Beyond the mask. Who is underneath everything.</div></div></div>
+    <div class="module"><span class="num">04</span><div class="body"><div class="title">Responding vs Reacting</div><div class="source">Flow with the current. Don't paddle upstream.</div></div></div>
+    <div class="milestone">
+      <div class="label">Phase 4 Milestone</div>
+      <div class="quote">"I am the person I set out to become."</div>
+      <div class="action">Results post. Share your transformation publicly.</div>
+    </div>
+  </div>
+
+  <!-- ONGOING TOOLS -->
+  <div class="ongoing">
+    <h4>Complementary Tools — Available Throughout</h4>
+    <div class="ongoing-grid">
+      <div class="ongoing-item">Night visualisation</div>
+      <div class="ongoing-item">Happiness + passion</div>
+      <div class="ongoing-item">Attention + attitude</div>
+      <div class="ongoing-item">Reversed gap + blessings</div>
+      <div class="ongoing-item">Advanced journal</div>
+      <div class="ongoing-item">8th wonder of the world</div>
+      <div class="ongoing-item">Short relaxation</div>
+      <div class="ongoing-item">Energetic alignment</div>
+    </div>
+  </div>
+
+  <!-- JV ADD-ONS -->
+  <div class="addon-banner">JDS University — High Ticket Add-Ons</div>
+
+  <p style="text-align:center; color:var(--text-soft); font-size:14px; max-width:560px; margin:0 auto 36px; font-weight:300;">
+    Closers get the full Games of Reality curriculum, every module reframed for sales performance, plus these exclusive layers.
+  </p>
+
+  <div class="addon-card">
+    <h4>State + Physiology</h4>
+    <div class="sub">The physical edge of performance.</div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Pre-Call State Protocol</div><div class="source">Non-negotiable ritual before every call.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Post-Call Processing</div><div class="source">Win or lose — process it cleanly.</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Nervous System Regulation</div><div class="source">Pre and post call grounding.</div></div></div>
+  </div>
+
+  <div class="addon-card">
+    <h4>Real-Time Tools</h4>
+    <div class="sub">For when it breaks down on a call.</div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">What to Do When It Breaks Down</div><div class="source">Real time tools for calls in progress.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Monthly Review and Recalibration</div><div class="source">12-month structured cycle.</div></div></div>
+  </div>
+
+  <!-- COMMUNITY -->
+  <div class="addon-card">
+    <h4>Community Rituals</h4>
+    <div class="sub">The container that holds the work.</div>
+    <div class="module"><span class="num">01</span><div class="body"><div class="title">Monday Wins Post</div><div class="source">Weekly. Members share publicly, tag each other.</div></div></div>
+    <div class="module"><span class="num">02</span><div class="body"><div class="title">Weekly Accountability Check-In</div><div class="source">What did you do this week?</div></div></div>
+    <div class="module"><span class="num">03</span><div class="body"><div class="title">Weekly Sunday Reviews + Monthly Intention</div><div class="source">The ongoing rhythm of becoming.</div></div></div>
+  </div>
+
+  <!-- FAITH BAR REPRISE -->
+  <div class="faith-bar" style="margin-top:60px;">
+    <span class="star">✦</span> Faith — the thread running through everything. Not a phase. Always present. <span class="star">✦</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="stats">
+      <div class="stat">
+        <span class="num">4</span>
+        <span class="label">Phases</span>
+      </div>
+      <div class="stat">
+        <span class="num">23</span>
+        <span class="label">Core Modules</span>
+      </div>
+      <div class="stat">
+        <span class="num">8</span>
+        <span class="label">Complementary Tools</span>
+      </div>
+      <div class="stat">
+        <span class="num">1</span>
+        <span class="label">Philosophy</span>
+      </div>
+    </div>
+    <div class="signature">Mike Polonyi · Mindset, Identity &amp; Shadow Work</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
